@@ -9,24 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0b0b1a;
-      --nebula-1: rgba(255, 105, 180, 0.3);
-      --nebula-2: rgba(0, 191, 255, 0.25);
-      --nebula-3: rgba(186, 85, 211, 0.25);
-      --nebula-4: rgba(255, 215, 0, 0.15);
-      --text-primary: #f0e6ff;
+      --bg: #050510;
+      --nebula1: #ff6eb4;
+      --nebula2: #00bfff;
+      --nebula3: #b56eff;
+      --nebula4: #ffd700;
+      --text: #f0e6ff;
       --text-soft: #cfc3e8;
-      --accent-pink: #ff6eb4;
+      --accent: #ff6eb4;
       --accent-blue: #66ccff;
       --accent-purple: #b56eff;
       --accent-gold: #ffd700;
-      --star-color: #ffffff;
-      --card-bg: rgba(20, 20, 40, 0.7);
-      --card-border: rgba(255, 255, 255, 0.18);
-      --glow-pink: 0 0 15px rgba(255, 105, 180, 0.7);
-      --glow-blue: 0 0 15px rgba(0, 191, 255, 0.7);
-      --glow-purple: 0 0 15px rgba(186, 85, 211, 0.7);
-      --glow-gold: 0 0 15px rgba(255, 215, 0, 0.7);
+      --card-bg: rgba(15, 15, 35, 0.8);
+      --border-glow: rgba(255, 105, 180, 0.4);
+      --moon-glow: rgba(255, 255, 240, 0.8);
     }
 
     * {
@@ -37,9 +33,9 @@
 
     body {
       min-height: 100vh;
-      background-color: var(--bg-dark);
+      background: var(--bg);
       font-family: 'Quicksand', sans-serif;
-      color: var(--text-primary);
+      color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -47,58 +43,104 @@
       position: relative;
       overflow-x: hidden;
       line-height: 1.7;
-      perspective: 1000px;
+      perspective: 1200px;
+      cursor: default;
     }
 
-    /* ===== ФОН: ТУМАННОСТИ ===== */
+    /* ===== ГЛОБАЛЬНЫЕ АНИМАЦИИ ===== */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes meteor {
+      0% { transform: translate(0,0) rotate(45deg); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translate(-400px, 400px) rotate(45deg); opacity: 0; }
+    }
+    @keyframes comet {
+      0% { transform: translate(0,0); opacity: 1; }
+      100% { transform: translate(-600px, 600px); opacity: 0; }
+    }
+    @keyframes moonGlow {
+      0%, 100% { box-shadow: 0 0 60px 20px var(--moon-glow); }
+      50% { box-shadow: 0 0 100px 40px var(--moon-glow); }
+    }
+    @keyframes cardAppear {
+      0% { opacity: 0; transform: translateY(50px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes titleGlow {
+      0% { text-shadow: 0 0 20px var(--nebula1); }
+      33% { text-shadow: 0 0 30px var(--nebula2); }
+      66% { text-shadow: 0 0 40px var(--nebula3); }
+      100% { text-shadow: 0 0 20px var(--nebula4); }
+    }
+
+    /* ===== ФОНОВЫЕ ЭЛЕМЕНТЫ ===== */
     .nebula {
       position: fixed;
       border-radius: 50%;
-      filter: blur(60px);
+      filter: blur(80px);
       pointer-events: none;
       z-index: 0;
-      opacity: 0.6;
-      animation: nebulaPulse 8s ease-in-out infinite alternate;
+      opacity: 0.5;
+      animation: pulse 12s ease-in-out infinite alternate;
     }
     .nebula.n1 {
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, var(--nebula-1), transparent 70%);
-      top: -10%;
-      left: -5%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, var(--nebula1), transparent 70%);
+      top: -15%;
+      left: -10%;
+      animation-delay: 0s;
     }
     .nebula.n2 {
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, var(--nebula-2), transparent 70%);
-      bottom: -15%;
-      right: -10%;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, var(--nebula2), transparent 70%);
+      bottom: -20%;
+      right: -15%;
       animation-delay: 2s;
     }
     .nebula.n3 {
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, var(--nebula-3), transparent 70%);
-      top: 40%;
-      left: 50%;
-      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--nebula3), transparent 70%);
+      top: 30%;
+      left: 55%;
       animation-delay: 4s;
     }
     .nebula.n4 {
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, var(--nebula-4), transparent 70%);
-      top: 20%;
-      right: 15%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--nebula4), transparent 70%);
+      top: 15%;
+      right: 20%;
       animation-delay: 1s;
     }
-    @keyframes nebulaPulse {
-      0% { transform: scale(1); opacity: 0.5; }
-      100% { transform: scale(1.2); opacity: 0.8; }
+    .nebula.n5 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #ff9a9e, transparent 70%);
+      bottom: 10%;
+      left: 30%;
+      animation-delay: 3s;
     }
 
-    /* ===== ЗВЁЗДЫ (3 слоя) ===== */
-    .stars, .stars2, .stars3 {
+    /* Звёздное небо – три слоя с разным параллаксом */
+    .starfield {
       position: fixed;
       top: 0;
       left: 0;
@@ -106,165 +148,155 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
-      background: transparent;
-      animation: twinkle 4s ease-in-out infinite alternate;
     }
-    .stars2 { animation-duration: 5s; animation-delay: 1s; }
-    .stars3 { animation-duration: 6s; animation-delay: 2s; }
-
-    .stars::before, .stars2::before, .stars3::before {
-      content: '';
+    .starfield .star {
       position: absolute;
       width: 2px;
       height: 2px;
       background: #fff;
       border-radius: 50%;
-      box-shadow: /* множество звёзд */
-        100px 50px #fff, 200px 120px #fff, 350px 30px #fff, 500px 80px #fff,
-        700px 20px #fff, 850px 100px #fff, 1000px 40px #fff, 1200px 110px #fff,
-        150px 200px #fff, 300px 260px #fff, 450px 220px #fff, 650px 280px #fff,
-        800px 190px #fff, 950px 250px #fff, 1150px 180px #fff,
-        80px 400px #fff, 250px 360px #fff, 420px 410px #fff, 600px 380px #fff,
-        780px 420px #fff, 980px 350px #fff, 1120px 390px #fff,
-        50px 600px #fff, 220px 560px #fff, 390px 620px #fff, 570px 580px #fff,
-        760px 630px #fff, 940px 550px #fff, 1080px 590px #fff,
-        120px 800px #fff, 290px 760px #fff, 460px 810px #fff, 640px 770px #fff,
-        830px 820px #fff, 1010px 780px #fff;
+      animation: twinkle var(--duration) ease-in-out infinite alternate;
+      box-shadow: 0 0 4px rgba(255,255,255,0.7);
     }
-    .stars::after, .stars2::after, .stars3::after {
-      content: '';
-      position: absolute;
+    .starfield .star.big {
       width: 3px;
       height: 3px;
-      background: #fff;
-      border-radius: 50%;
-      box-shadow: /* ещё звёзды с разной яркостью */
-        50px 90px #fff, 180px 150px #fff, 300px 70px #fff, 430px 130px #fff,
-        580px 40px #fff, 720px 110px #fff, 870px 60px #fff, 990px 140px #fff,
-        1100px 20px #fff, 20px 250px #fff, 160px 300px #fff, 330px 240px #fff,
-        500px 320px #fff, 690px 270px #fff, 840px 310px #fff, 1000px 260px #fff,
-        90px 450px #fff, 270px 410px #fff, 450px 470px #fff, 630px 430px #fff,
-        810px 480px #fff, 960px 420px #fff, 1100px 450px #fff,
-        40px 650px #fff, 230px 610px #fff, 410px 670px #fff, 590px 630px #fff,
-        790px 680px #fff, 980px 640px #fff, 1130px 670px #fff;
+      box-shadow: 0 0 8px rgba(255,255,255,0.9);
     }
-    @keyframes twinkle {
-      0% { opacity: 0.6; }
-      100% { opacity: 1; }
+    .starfield .star.colored {
+      background: var(--star-color, #fff);
     }
 
-    /* ===== ПАДАЮЩИЕ ЗВЁЗДЫ (метеоры) ===== */
+    /* Луна */
+    .moon {
+      position: fixed;
+      top: 8%;
+      right: 5%;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff9e6, #f5deb3 40%, #d2b48c 70%, #a0522d 100%);
+      box-shadow: 0 0 80px 30px var(--moon-glow), inset 0 0 30px rgba(0,0,0,0.3);
+      z-index: 1;
+      animation: moonGlow 6s ease-in-out infinite alternate, float 10s ease-in-out infinite;
+    }
+    .moon::after {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: 20%;
+      width: 30%;
+      height: 30%;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      box-shadow: 0 0 40px 10px rgba(255,255,255,0.4);
+      filter: blur(10px);
+    }
+    /* Кратеры */
+    .crater {
+      position: absolute;
+      background: rgba(0,0,0,0.1);
+      border-radius: 50%;
+      box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2);
+    }
+    .crater.c1 { width: 20px; height: 20px; top: 25%; left: 55%; }
+    .crater.c2 { width: 15px; height: 15px; top: 60%; left: 30%; }
+    .crater.c3 { width: 30px; height: 30px; top: 45%; left: 65%; }
+    .crater.c4 { width: 12px; height: 12px; top: 70%; left: 50%; }
+    .crater.c5 { width: 18px; height: 18px; top: 15%; left: 40%; }
+    .crater.c6 { width: 8px; height: 8px; top: 55%; left: 75%; }
+
+    /* Планета с кольцом */
+    .planet-ring {
+      position: fixed;
+      z-index: 0;
+      bottom: 5%;
+      left: 5%;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff9a9e, #fad0c4 40%, #a18cd1 70%, #6a5acd 100%);
+      box-shadow: 0 0 40px 15px rgba(255, 105, 180, 0.5);
+      animation: float 12s ease-in-out infinite;
+    }
+    .planet-ring::before {
+      content: '';
+      position: absolute;
+      width: 220px;
+      height: 60px;
+      border: 4px solid rgba(255,255,255,0.5);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-15deg);
+      box-shadow: 0 0 20px rgba(255,255,255,0.4);
+    }
+    .planet-ring::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      filter: blur(10px);
+    }
+
+    /* Метеоры и кометы */
     .meteor {
       position: fixed;
+      z-index: 1;
       width: 2px;
       height: 2px;
       background: #fff;
       border-radius: 50%;
-      box-shadow: 0 0 10px 2px rgba(255,255,255,0.8);
+      box-shadow: 0 0 10px 2px rgba(255,255,255,0.9);
       pointer-events: none;
-      z-index: 1;
-      animation: meteorFall 3s linear infinite;
       opacity: 0;
+      animation: meteor 3s linear infinite;
     }
     .meteor::before {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
-      width: 80px;
+      width: 100px;
       height: 1px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent);
+      background: linear-gradient(90deg, rgba(255,255,255,0.9), transparent);
       transform: rotate(45deg);
       transform-origin: left top;
     }
-    @keyframes meteorFall {
-      0% {
-        transform: translate(0, 0) rotate(45deg);
-        opacity: 1;
-      }
-      70% {
-        opacity: 1;
-      }
-      100% {
-        transform: translate(-300px, 300px) rotate(45deg);
-        opacity: 0;
-      }
-    }
-
-    /* ===== ПЛАНЕТА ===== */
-    .planet {
+    .comet {
       position: fixed;
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ff9a9e, #fad0c4 40%, #a18cd1 70%, #6a5acd 100%);
-      box-shadow: 0 0 30px rgba(255, 105, 180, 0.8), inset 0 0 30px rgba(0,0,0,0.5);
-      z-index: 0;
-      bottom: 5%;
-      right: 8%;
-      animation: planetFloat 10s ease-in-out infinite alternate;
-    }
-    .planet::after {
-      content: '';
-      position: absolute;
-      width: 180px;
-      height: 40px;
-      border: 3px solid rgba(255,255,255,0.5);
-      border-radius: 50%;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotate(-15deg);
-      box-shadow: 0 0 15px rgba(255,255,255,0.3);
-    }
-    @keyframes planetFloat {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-20px); }
-    }
-
-    /* ===== ПАРЯЩИЕ ЧАСТИЦЫ ===== */
-    .particle {
-      position: fixed;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.8);
-      box-shadow: 0 0 8px rgba(255,255,255,0.6);
-      pointer-events: none;
       z-index: 1;
-      animation: float linear infinite;
-    }
-    @keyframes float {
-      0% {
-        transform: translateY(100vh) scale(0.5);
-        opacity: 0;
-      }
-      10% { opacity: 0.9; }
-      90% { opacity: 0.8; }
-      100% {
-        transform: translateY(-10vh) scale(1.2);
-        opacity: 0;
-      }
+      width: 5px;
+      height: 5px;
+      background: radial-gradient(circle, #fff, #66ccff, transparent);
+      border-radius: 50%;
+      box-shadow: 0 0 30px 10px rgba(102,204,255,0.6);
+      pointer-events: none;
+      opacity: 0;
+      animation: comet 6s linear infinite;
     }
 
-    /* ===== КОНТЕЙНЕР С ПРАВИЛАМИ ===== */
+    /* ===== КОНТЕЙНЕР ===== */
     .container {
       position: relative;
       z-index: 10;
       max-width: 900px;
       width: 100%;
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--card-border);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--border-glow);
       border-radius: 30px;
       padding: 2.5rem 2rem;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(255,255,255,0.05);
+      box-shadow: 0 0 60px rgba(255, 105, 180, 0.3), inset 0 0 40px rgba(255,255,255,0.03);
       margin-top: 2rem;
-      animation: containerIn 1s ease-out;
-    }
-    @keyframes containerIn {
-      0% { opacity: 0; transform: translateY(50px); }
-      100% { opacity: 1; transform: translateY(0); }
+      animation: cardAppear 1.2s ease-out;
     }
 
-    /* Заголовок */
     .title {
       font-family: 'Orbitron', sans-serif;
       font-weight: 900;
@@ -277,13 +309,8 @@
       background-clip: text;
       color: transparent;
       margin-bottom: 0.5rem;
-      animation: titleGlow 3s ease-in-out infinite alternate;
-      filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.8));
-    }
-    @keyframes titleGlow {
-      0% { filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.6)); }
-      50% { filter: drop-shadow(0 0 25px rgba(0, 191, 255, 0.9)); }
-      100% { filter: drop-shadow(0 0 10px rgba(186, 85, 211, 0.8)); }
+      animation: titleGlow 4s linear infinite alternate;
+      filter: drop-shadow(0 0 25px rgba(255, 105, 180, 0.8));
     }
 
     .subtitle {
@@ -292,17 +319,13 @@
       font-size: 1.1rem;
       margin-bottom: 2rem;
       letter-spacing: 0.15em;
-      animation: fadeIn 2s ease-out;
-    }
-    @keyframes fadeIn {
-      0% { opacity: 0; }
-      100% { opacity: 1; }
+      animation: pulse 3s ease-in-out infinite;
     }
 
     /* Карточки правил */
     .rule-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 20px;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
@@ -310,30 +333,14 @@
       overflow: hidden;
       transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
       opacity: 0;
-      transform: translateY(40px);
-      animation: cardReveal 0.6s forwards;
+      animation: cardAppear 0.8s forwards;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.02);
     }
-    .rule-card:nth-child(1) { animation-delay: 0.2s; }
-    .rule-card:nth-child(2) { animation-delay: 0.4s; }
-    .rule-card:nth-child(3) { animation-delay: 0.6s; }
-    .rule-card:nth-child(4) { animation-delay: 0.8s; }
-    .rule-card:nth-child(5) { animation-delay: 1.0s; }
-    .rule-card:nth-child(6) { animation-delay: 1.2s; }
-    .rule-card:nth-child(7) { animation-delay: 1.4s; }
-    .rule-card:nth-child(8) { animation-delay: 1.6s; }
-    .rule-card:nth-child(9) { animation-delay: 1.8s; }
-    .rule-card:nth-child(10) { animation-delay: 2.0s; }
-    .rule-card:nth-child(11) { animation-delay: 2.2s; }
-
-    @keyframes cardReveal {
-      0% { opacity: 0; transform: translateY(40px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
     .rule-card:hover {
       transform: translateY(-8px) scale(1.02);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
-      border-color: rgba(255, 105, 180, 0.4);
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+      border-color: rgba(255, 105, 180, 0.6);
+      background: rgba(255, 255, 255, 0.08);
     }
     .rule-card::before {
       content: '';
@@ -344,7 +351,22 @@
       height: 100%;
       background: linear-gradient(180deg, #ff6eb4, #66ccff, #b56eff);
       border-radius: 3px;
-      box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+    }
+    .rule-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+      transform: rotate(45deg);
+      transition: transform 0.6s;
+      pointer-events: none;
+    }
+    .rule-card:hover::after {
+      transform: rotate(45deg) translateX(50%);
     }
 
     .rule-title {
@@ -356,22 +378,22 @@
       display: flex;
       align-items: center;
       gap: 0.6rem;
+      position: relative;
+      z-index: 1;
     }
     .rule-title::before {
       content: '✦';
-      color: var(--accent-pink);
+      color: var(--accent);
       font-size: 1.2rem;
       animation: spin 4s linear infinite;
-    }
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
     }
 
     .rule-text {
       color: var(--text-soft);
       font-size: 1rem;
       margin-left: 1.2rem;
+      position: relative;
+      z-index: 1;
     }
     .rule-text ul {
       list-style: none;
@@ -388,44 +410,60 @@
       margin-right: 0.5rem;
     }
 
-    /* Адаптивность */
+    /* Анимации задержки для карточек */
+    .rule-card:nth-child(1) { animation-delay: 0.2s; }
+    .rule-card:nth-child(2) { animation-delay: 0.4s; }
+    .rule-card:nth-child(3) { animation-delay: 0.6s; }
+    .rule-card:nth-child(4) { animation-delay: 0.8s; }
+    .rule-card:nth-child(5) { animation-delay: 1.0s; }
+    .rule-card:nth-child(6) { animation-delay: 1.2s; }
+    .rule-card:nth-child(7) { animation-delay: 1.4s; }
+    .rule-card:nth-child(8) { animation-delay: 1.6s; }
+    .rule-card:nth-child(9) { animation-delay: 1.8s; }
+    .rule-card:nth-child(10) { animation-delay: 2.0s; }
+    .rule-card:nth-child(11) { animation-delay: 2.2s; }
+
     @media (max-width: 600px) {
-      .container {
-        padding: 1.5rem 1rem;
-      }
-      .title {
-        font-size: 2.2rem;
-        letter-spacing: 0.1em;
-      }
-      .rule-title {
-        font-size: 1.2rem;
-      }
-      .planet {
-        width: 80px;
-        height: 80px;
-      }
-      .planet::after {
-        width: 120px;
-        height: 30px;
-      }
+      .container { padding: 1.5rem 1rem; }
+      .title { font-size: 2.2rem; }
+      .rule-title { font-size: 1.2rem; }
+      .moon { width: 120px; height: 120px; top: 5%; right: 2%; }
+      .planet-ring { width: 100px; height: 100px; }
+      .planet-ring::before { width: 150px; height: 40px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Декоративные элементы фона -->
+  <!-- Фоновые туманности -->
   <div class="nebula n1"></div>
   <div class="nebula n2"></div>
   <div class="nebula n3"></div>
   <div class="nebula n4"></div>
-  <div class="stars"></div>
-  <div class="stars2"></div>
-  <div class="stars3"></div>
-  <div class="planet"></div>
-  <div id="particles-container"></div>
-  <div id="meteors-container"></div>
+  <div class="nebula n5"></div>
 
-  <!-- Контент -->
+  <!-- Звёздные поля (заполняются JS) -->
+  <div class="starfield" id="stars1"></div>
+  <div class="starfield" id="stars2"></div>
+  <div class="starfield" id="stars3"></div>
+
+  <!-- Луна с кратерами -->
+  <div class="moon">
+    <div class="crater c1"></div>
+    <div class="crater c2"></div>
+    <div class="crater c3"></div>
+    <div class="crater c4"></div>
+    <div class="crater c5"></div>
+    <div class="crater c6"></div>
+  </div>
+
+  <!-- Планета с кольцом -->
+  <div class="planet-ring"></div>
+
+  <!-- Контейнер для метеоров и комет (JS) -->
+  <div id="meteors"></div>
+
+  <!-- Основной контент -->
   <div class="container">
     <h1 class="title">RULES</h1>
     <p class="subtitle">Velvet Oath — правила нашего уютного уголка</p>
@@ -496,46 +534,68 @@
   </div>
 
   <script>
-    // Плавающие частицы
-    const particlesContainer = document.getElementById('particles-container');
-    for (let i = 0; i < 40; i++) {
-      const particle = document.createElement('div');
-      particle.classList.add('particle');
-      const size = Math.random() * 4 + 2;
-      particle.style.width = size + 'px';
-      particle.style.height = size + 'px';
-      particle.style.left = Math.random() * 100 + 'vw';
-      particle.style.bottom = '-10px';
-      particle.style.animationDuration = Math.random() * 20 + 10 + 's';
-      particle.style.animationDelay = Math.random() * 5 + 's';
-      particlesContainer.appendChild(particle);
+    // ===== ГЕНЕРАЦИЯ ЗВЁЗД =====
+    function createStars(containerId, count, bigProbability, coloredProbability) {
+      const container = document.getElementById(containerId);
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        if (Math.random() < bigProbability) star.classList.add('big');
+        const colors = ['#fff', '#ffd1dc', '#c9e2ff', '#e0b0ff', '#fffacd'];
+        if (Math.random() < coloredProbability) {
+          star.style.background = colors[Math.floor(Math.random() * colors.length)];
+        }
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+        star.style.left = x + '%';
+        star.style.top = y + '%';
+        star.style.setProperty('--duration', (Math.random() * 4 + 2).toFixed(2) + 's');
+        star.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
+        star.style.boxShadow = `0 0 ${Math.random() * 6 + 3}px rgba(255,255,255,${(Math.random() * 0.5 + 0.5).toFixed(2)})`;
+        container.appendChild(star);
+      }
     }
+    createStars('stars1', 180, 0.1, 0.15);
+    createStars('stars2', 120, 0.2, 0.25);
+    createStars('stars3', 80, 0.3, 0.35);
 
-    // Падающие звёзды
-    const meteorsContainer = document.getElementById('meteors-container');
-    function createMeteor() {
+    // ===== МЕТЕОРЫ И КОМЕТЫ =====
+    const meteorsContainer = document.getElementById('meteors');
+    function spawnMeteor() {
       const meteor = document.createElement('div');
       meteor.classList.add('meteor');
       meteor.style.left = Math.random() * 100 + 'vw';
-      meteor.style.top = Math.random() * 50 + 'vh';
-      meteor.style.animationDuration = Math.random() * 2 + 2 + 's';
-      meteor.style.animationDelay = Math.random() * 3 + 's';
+      meteor.style.top = Math.random() * 30 + 'vh';
+      meteor.style.animationDuration = (Math.random() * 2 + 2).toFixed(2) + 's';
+      meteor.style.animationDelay = (Math.random() * 2).toFixed(2) + 's';
       meteorsContainer.appendChild(meteor);
-      setTimeout(() => {
-        meteor.remove();
-      }, 5000);
+      setTimeout(() => meteor.remove(), 5000);
     }
-    setInterval(createMeteor, 3000);
+    function spawnComet() {
+      const comet = document.createElement('div');
+      comet.classList.add('comet');
+      comet.style.left = Math.random() * 100 + 'vw';
+      comet.style.top = Math.random() * 40 + 'vh';
+      comet.style.animationDuration = (Math.random() * 5 + 4).toFixed(2) + 's';
+      comet.style.animationDelay = (Math.random() * 2).toFixed(2) + 's';
+      meteorsContainer.appendChild(comet);
+      setTimeout(() => comet.remove(), 9000);
+    }
+    setInterval(spawnMeteor, 2000);
+    setInterval(spawnComet, 5000);
+    spawnMeteor(); spawnComet();
 
-    // Лёгкий параллакс мыши для фоновых слоёв
+    // ===== ПАРАЛЛАКС ПРИ ДВИЖЕНИИ МЫШИ =====
+    let mouseX = 0, mouseY = 0;
     document.addEventListener('mousemove', (e) => {
-      const x = e.clientX / window.innerWidth - 0.5;
-      const y = e.clientY / window.innerHeight - 0.5;
-      document.querySelector('.stars').style.transform = `translate(${x * 10}px, ${y * 10}px)`;
-      document.querySelector('.stars2').style.transform = `translate(${x * 20}px, ${y * 20}px)`;
-      document.querySelector('.stars3').style.transform = `translate(${x * 30}px, ${y * 30}px)`;
-      document.querySelector('.nebula.n1').style.transform = `translate(${x * 40}px, ${y * 40}px)`;
-      document.querySelector('.nebula.n2').style.transform = `translate(${x * 50}px, ${y * 50}px)`;
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 20;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 20;
+      document.getElementById('stars1').style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+      document.getElementById('stars2').style.transform = `translate(${mouseX * 2}px, ${mouseY * 2}px)`;
+      document.getElementById('stars3').style.transform = `translate(${mouseX * 3}px, ${mouseY * 3}px)`;
+      document.querySelectorAll('.nebula').forEach((n, idx) => {
+        n.style.transform = `translate(${mouseX * (idx + 1) * 1.5}px, ${mouseY * (idx + 1) * 1.5}px)`;
+      });
     });
   </script>
 </body>
