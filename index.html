@@ -217,7 +217,7 @@
       100% { transform: translate(-50%, -50%) rotate(-15deg) scale(1.05); }
     }
 
-    /* Метеоры и кометы (исправлено) */
+    /* Метеоры и кометы */
     .meteor {
       position: fixed;
       z-index: 3;
@@ -326,6 +326,28 @@
       100% { filter: drop-shadow(0 0 20px rgba(186, 85, 211, 0.9)); }
     }
 
+    /* Значок 14+ */
+    .age-badge {
+      display: inline-block;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6eb4, #b56eff);
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      text-align: center;
+      margin: 0 auto 1rem;
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+      animation: badgePulse 3s ease-in-out infinite alternate;
+      width: fit-content;
+    }
+    @keyframes badgePulse {
+      0% { box-shadow: 0 0 20px rgba(255, 105, 180, 0.8); }
+      100% { box-shadow: 0 0 30px rgba(186, 85, 211, 1); }
+    }
+
     .subtitle {
       text-align: center;
       color: var(--text-soft);
@@ -412,7 +434,6 @@
     .rule-card:nth-child(8) { animation-delay: 0.4s; }
     .rule-card:nth-child(9) { animation-delay: 0.45s; }
     .rule-card:nth-child(10) { animation-delay: 0.5s; }
-    .rule-card:nth-child(11) { animation-delay: 0.55s; }
 
     @keyframes cardAppear {
       0% { opacity: 0; transform: translateY(20px); }
@@ -463,12 +484,13 @@
   <!-- Основной контент -->
   <div class="container">
     <h1 class="title">RULES</h1>
+
+    <!-- Значок возрастного ограничения -->
+    <div class="age-badge">14+</div>
+
     <p class="subtitle">Velvet Oath — правила нашего уютного уголка</p>
 
-    <div class="rule-card">
-      <div class="rule-title">Возрастное ограничение</div>
-      <div class="rule-text">Наш флуд предназначен для лиц не младше 14 лет.</div>
-    </div>
+    <!-- Карточки правил (первая карточка о возрасте удалена) -->
 
     <div class="rule-card">
       <div class="rule-title">Уважение и запрет буллинга</div>
@@ -593,7 +615,7 @@
     setInterval(spawnDust, 2000);
     spawnMeteor(); spawnComet(); spawnDust();
 
-    // ===== Лёгкий параллакс мыши (без сильной нагрузки) =====
+    // ===== Лёгкий параллакс мыши =====
     let mouseX = 0, mouseY = 0;
     document.addEventListener('mousemove', (e) => {
       mouseX = (e.clientX / window.innerWidth - 0.5) * 10;
@@ -603,4 +625,4 @@
     });
   </script>
 </body>
-  </html>
+        </html>
