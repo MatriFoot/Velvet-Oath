@@ -1,869 +1,356 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Velvet Oath — Правила</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #ffffff;
-            --bg-soft: #fafafa;
-            --text: #1a1a1a;
-            --text-muted: #555555;
-            --line: rgba(0, 0, 0, 0.08);
-            --line-strong: rgba(0, 0, 0, 0.18);
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.03);
-            --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.1);
-            --shadow-xl: 0 30px 80px rgba(0, 0, 0, 0.14);
-            --font-body: 'M PLUS Rounded 1c', sans-serif;
-            --font-heading: 'Playfair Display', serif;
-            --transition: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-            --card-radius: 24px;
-            --card-padding: 2.2rem;
-            --gradient-accent: linear-gradient(135deg, #ffffff 0%, #f9f9f9 30%, #f0f0f0 100%);
-            --gradient-dark: linear-gradient(135deg, #111 0%, #333 80%);
-            --sparkle-color: #d4af37; /* лёгкий золотой для блеска */
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velvet Oath — Правила</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0b1a;
+      --nebula-1: rgba(255, 105, 180, 0.25);
+      --nebula-2: rgba(0, 191, 255, 0.2);
+      --nebula-3: rgba(186, 85, 211, 0.2);
+      --text-primary: #f0e6ff;
+      --text-soft: #cfc3e8;
+      --accent-pink: #ff6eb4;
+      --accent-blue: #66ccff;
+      --accent-purple: #b56eff;
+      --star-color: #ffffff;
+      --card-bg: rgba(20, 20, 40, 0.85);
+      --card-border: rgba(255, 255, 255, 0.15);
+      --glow-pink: 0 0 15px rgba(255, 105, 180, 0.6);
+      --glow-blue: 0 0 15px rgba(0, 191, 255, 0.6);
+      --glow-purple: 0 0 15px rgba(186, 85, 211, 0.6);
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px;
-            /* Кастомный скроллбар */
-            scrollbar-width: thin;
-            scrollbar-color: #bbb #fff;
-        }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse at 20% 30%, var(--nebula-1) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, var(--nebula-2) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 90%, var(--nebula-3) 0%, transparent 60%),
+        linear-gradient(180deg, #0b0b1a 0%, #1a1a3e 50%, #0b0b1a 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
 
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #fff;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #bbb;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #999;
-        }
+    /* Звёздное небо */
+    .stars, .stars2, .stars3 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .stars {
+      background: transparent;
+      box-shadow:
+        50px 20px #fff, 150px 70px #fff, 280px 40px #fff, 410px 120px #fff,
+        560px 30px #fff, 700px 90px #fff, 850px 10px #fff, 930px 110px #fff,
+        80px 220px #fff, 220px 250px #fff, 370px 200px #fff, 530px 260px #fff,
+        690px 190px #fff, 800px 230px #fff, 920px 180px #fff,
+        120px 380px #fff, 300px 330px #fff, 480px 370px #fff, 650px 350px #fff,
+        790px 390px #fff, 890px 340px #fff,
+        40px 500px #fff, 200px 480px #fff, 360px 520px #fff, 580px 490px #fff,
+        720px 530px #fff, 880px 470px #fff,
+        90px 650px #fff, 270px 620px #fff, 440px 670px #fff, 600px 640px #fff,
+        780px 680px #fff, 900px 610px #fff;
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+    .stars2 {
+      background: transparent;
+      box-shadow:
+        80px 60px #fff, 240px 140px #fff, 430px 80px #fff, 610px 160px #fff,
+        760px 50px #fff, 900px 120px #fff, 100px 300px #fff, 340px 280px #fff,
+        520px 320px #fff, 740px 270px #fff, 880px 310px #fff, 150px 440px #fff,
+        380px 400px #fff, 640px 430px #fff, 820px 410px #fff, 970px 450px #fff,
+        60px 600px #fff, 300px 570px #fff, 500px 610px #fff, 730px 590px #fff,
+        900px 630px #fff;
+      animation: twinkle 5s ease-in-out infinite alternate 0.5s;
+    }
+    .stars3 {
+      background: transparent;
+      box-shadow:
+        130px 10px #fff, 310px 50px #fff, 480px 30px #fff, 670px 90px #fff,
+        860px 20px #fff, 980px 70px #fff, 20px 150px #fff, 180px 190px #fff,
+        420px 150px #fff, 570px 210px #fff, 750px 170px #fff, 910px 200px #fff,
+        70px 350px #fff, 260px 320px #fff, 450px 380px #fff, 630px 340px #fff,
+        800px 390px #fff, 950px 330px #fff, 110px 520px #fff, 290px 490px #fff,
+        510px 550px #fff, 690px 510px #fff, 870px 560px #fff, 30px 690px #fff,
+        220px 660px #fff, 400px 710px #fff, 580px 680px #fff, 790px 730px #fff,
+        940px 670px #fff;
+      animation: twinkle 6s ease-in-out infinite alternate 1s;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
 
-        body {
-            font-family: var(--font-body);
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.75;
-            overflow-x: hidden;
-            position: relative;
-            min-height: 100vh;
-            background-image:
-                radial-gradient(ellipse at 15% 25%, rgba(200, 200, 255, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at 85% 70%, rgba(255, 200, 220, 0.1) 0%, transparent 45%),
-                radial-gradient(ellipse at 50% 100%, rgba(220, 220, 250, 0.08) 0%, transparent 50%);
-            background-attachment: fixed;
-        }
+    /* Плавающие частицы */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+      pointer-events: none;
+      z-index: 1;
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
 
-        /* Мягкий анимированный градиент на фоне */
-        .bg-aurora {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            background: linear-gradient(120deg,
-                rgba(255,255,255,0) 0%,
-                rgba(255,240,245,0.2) 25%,
-                rgba(240,240,255,0.15) 50%,
-                rgba(255,245,240,0.1) 75%,
-                rgba(255,255,255,0) 100%);
-            background-size: 300% 300%;
-            animation: auroraShift 18s ease-in-out infinite;
-            opacity: 0.6;
-        }
+    /* Контент */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      margin-top: 1rem;
+    }
 
-        @keyframes auroraShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    /* Заголовок */
+    .title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 3.5rem;
+      text-align: center;
+      letter-spacing: 0.15em;
+      background: linear-gradient(135deg, #ff6eb4, #66ccff, #b56eff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      text-shadow: none;
+      animation: titleGlow 3s ease-in-out infinite alternate;
+    }
+    @keyframes titleGlow {
+      0% { filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.7)); }
+      100% { filter: drop-shadow(0 0 25px rgba(0, 191, 255, 0.9)); }
+    }
 
-        /* Canvas для частиц (звёзды, лепестки, пылинки) */
-        #particle-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
+    .subtitle {
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      letter-spacing: 0.1em;
+    }
 
-        /* Scroll Progress */
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 4px;
-            width: 0;
-            background: linear-gradient(90deg, #111, #555, #111);
-            z-index: 1000;
-            transition: width 0.1s linear;
-            border-radius: 0 4px 4px 0;
-        }
+    /* Правила */
+    .rule-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .rule-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .rule-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #ff6eb4, #66ccff, #b56eff);
+      border-radius: 2px;
+    }
 
-        /* Main Content */
-        .content-wrapper {
-            position: relative;
-            z-index: 2;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
+    .rule-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .rule-title::before {
+      content: '✦';
+      color: var(--accent-pink);
+      font-size: 1.2rem;
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
 
-        /* Header */
-        .site-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 1.2rem 3rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border-bottom: 1px solid var(--line);
-            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+    .rule-text {
+      color: var(--text-soft);
+      font-size: 1rem;
+      margin-left: 0.8rem;
+    }
+    .rule-text ul {
+      list-style: none;
+      margin: 0.5rem 0;
+      padding-left: 1.2rem;
+    }
+    .rule-text li {
+      position: relative;
+      margin-bottom: 0.3rem;
+    }
+    .rule-text li::before {
+      content: '•';
+      color: var(--accent-blue);
+      margin-right: 0.5rem;
+    }
 
-        .site-header.scrolled {
-            padding: 0.8rem 3rem;
-            background: rgba(255, 255, 255, 0.9);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-        }
-
-        .logo {
-            font-family: var(--font-heading);
-            font-weight: 500;
-            font-size: 2rem;
-            letter-spacing: 0.08em;
-            color: var(--text);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            transition: var(--transition);
-        }
-
-        .logo .sparkle {
-            font-size: 1.6rem;
-            opacity: 0.7;
-            animation: sparkle-pulse 3s ease-in-out infinite;
-            display: inline-block;
-        }
-
-        @keyframes sparkle-pulse {
-            0%, 100% { opacity: 0.4; transform: scale(1) rotate(0deg); }
-            50% { opacity: 1; transform: scale(1.2) rotate(15deg); }
-        }
-
-        /* Hero */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 8rem 2rem 4rem;
-            position: relative;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            padding: 0.5rem 1.8rem;
-            border: 1px solid rgba(0,0,0,0.2);
-            border-radius: 50px;
-            font-size: 0.85rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            background: rgba(255,255,255,0.6);
-            backdrop-filter: blur(10px);
-            margin-bottom: 1.5rem;
-            animation: fadeInDown 0.8s ease-out 0.2s both;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
-        .hero-title {
-            font-family: var(--font-heading);
-            font-weight: 600;
-            font-size: clamp(3.5rem, 10vw, 7rem);
-            line-height: 1.05;
-            letter-spacing: -0.02em;
-            margin-bottom: 1.2rem;
-            animation: fadeInUp 0.8s ease-out 0.3s both;
-            background: linear-gradient(135deg, #111 0%, #333 60%, #111 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            position: relative;
-            display: inline-block;
-        }
-
-        .hero-title::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 70%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #000, transparent);
-            animation: title-underline 3s ease-in-out infinite;
-        }
-
-        @keyframes title-underline {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 0.9; }
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 1.5rem auto 0;
-            animation: fadeInUp 0.8s ease-out 0.4s both;
-            font-weight: 300;
-            letter-spacing: 0.05em;
-        }
-
-        .hero-cta {
-            display: inline-block;
-            margin-top: 2.5rem;
-            padding: 1rem 2.5rem;
-            border: 1px solid rgba(0,0,0,0.3);
-            border-radius: 50px;
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            transition: all 0.3s ease;
-            background: rgba(255,255,255,0.5);
-            backdrop-filter: blur(5px);
-            animation: fadeInUp 0.8s ease-out 0.5s both;
-        }
-
-        .hero-cta:hover {
-            background: #000;
-            color: #fff;
-            border-color: #000;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-
-        /* Decorative floating elements */
-        .decor {
-            position: absolute;
-            pointer-events: none;
-            opacity: 0.25;
-            font-size: 2rem;
-            animation: float 6s ease-in-out infinite;
-            z-index: 0;
-            filter: blur(0.5px);
-        }
-        .decor-1 { top: 12%; left: 6%; animation-delay: 0s; font-size: 3rem; }
-        .decor-2 { top: 65%; right: 7%; animation-delay: 2s; font-size: 2.5rem; }
-        .decor-3 { bottom: 8%; left: 18%; animation-delay: 4s; font-size: 2rem; }
-        .decor-4 { top: 30%; right: 20%; animation-delay: 1s; font-size: 1.8rem; }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-12px) rotate(3deg); }
-        }
-
-        /* Rules Section */
-        .rules-section {
-            padding: 4rem 0 6rem;
-            position: relative;
-        }
-
-        .section-title {
-            font-family: var(--font-heading);
-            font-weight: 500;
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            text-align: center;
-            margin-bottom: 0.8rem;
-            letter-spacing: 0.02em;
-            background: linear-gradient(135deg, #111 0%, #444 80%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            position: relative;
-        }
-
-        .section-title::before,
-        .section-title::after {
-            content: '✦';
-            font-size: 1.8rem;
-            color: rgba(0,0,0,0.2);
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-        .section-title::before { left: -3rem; }
-        .section-title::after { right: -3rem; }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            font-weight: 300;
-            font-size: 1.1rem;
-            margin-bottom: 4rem;
-            letter-spacing: 0.08em;
-            position: relative;
-        }
-
-        .rules-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-            gap: 2.2rem;
-            perspective: 1200px;
-        }
-
-        .rule-card {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(0,0,0,0.08);
-            border-radius: var(--card-radius);
-            padding: var(--card-padding);
-            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-            position: relative;
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            will-change: transform, box-shadow, border-color;
-            opacity: 0;
-            transform: translateY(40px) scale(0.97);
-            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, border-color 0.5s ease;
-        }
-
-        .rule-card.visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        .rule-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border-radius: var(--card-radius);
-            background: linear-gradient(135deg, rgba(255,255,255,0.5) 0%, transparent 40%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .rule-card::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 60%);
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            pointer-events: none;
-            z-index: 0;
-            transform: translate(-30%, -30%);
-        }
-
-        .rule-card:hover::after {
-            opacity: 0.3;
-        }
-
-        .rule-card:hover {
-            border-color: var(--line-strong);
-            box-shadow: var(--shadow-xl);
-            transform: translateY(-8px) scale(1.02);
-        }
-
-        .rule-card .card-inner {
-            position: relative;
-            z-index: 1;
-        }
-
-        .rule-number {
-            font-family: var(--font-heading);
-            font-size: 3rem;
-            font-weight: 600;
-            color: rgba(0,0,0,0.08);
-            position: absolute;
-            top: 0.5rem;
-            right: 1.5rem;
-            line-height: 1;
-            transition: all 0.5s ease;
-            user-select: none;
-            z-index: 0;
-        }
-
-        .rule-card:hover .rule-number {
-            color: rgba(0,0,0,0.18);
-            transform: scale(1.05);
-        }
-
-        .rule-icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            display: inline-block;
-            opacity: 0.7;
-            transition: transform 0.4s ease, opacity 0.4s ease;
-            position: relative;
-            z-index: 1;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
-        }
-
-        .rule-card:hover .rule-icon {
-            transform: scale(1.15) rotate(-5deg);
-            opacity: 1;
-        }
-
-        .rule-title {
-            font-size: 1.35rem;
-            font-weight: 500;
-            margin-bottom: 0.8rem;
-            letter-spacing: 0.01em;
-            position: relative;
-            z-index: 1;
-            background: linear-gradient(90deg, #111, #333);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .rule-text {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.7;
-            position: relative;
-            z-index: 1;
-        }
-
-        .rule-text strong {
-            color: var(--text);
-            font-weight: 500;
-        }
-
-        /* Footer */
-        .site-footer {
-            text-align: center;
-            padding: 3rem 2rem;
-            border-top: 1px solid var(--line);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            letter-spacing: 0.08em;
-            position: relative;
-            z-index: 1;
-            background: rgba(255,255,255,0.5);
-            backdrop-filter: blur(10px);
-        }
-
-        .footer-link {
-            color: var(--text);
-            text-decoration: none;
-            border-bottom: 1px dashed var(--line-strong);
-            transition: border-color 0.3s ease;
-        }
-        .footer-link:hover {
-            border-color: var(--text);
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Responsive */
-        @media (max-width: 992px) {
-            .content-wrapper { padding: 0 1.5rem; }
-            .rules-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.8rem; }
-            .section-title::before { left: -1.5rem; font-size: 1.2rem; }
-            .section-title::after { right: -1.5rem; font-size: 1.2rem; }
-        }
-
-        @media (max-width: 768px) {
-            .site-header { padding: 1rem 1.5rem; }
-            .site-header.scrolled { padding: 0.8rem 1.5rem; }
-            .hero { padding: 7rem 1rem 3rem; }
-            .hero-title { font-size: 3rem; }
-            .rules-grid { grid-template-columns: 1fr; }
-            .rule-card { padding: 1.8rem; }
-            .section-title::before,
-            .section-title::after { display: none; }
-        }
-
-        @media (max-width: 480px) {
-            .hero-title { font-size: 2.5rem; }
-            .section-title { font-size: 2.2rem; }
-        }
-    </style>
+    /* Адаптивность */
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.5rem 1rem;
+      }
+      .title {
+        font-size: 2.2rem;
+      }
+      .rule-title {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Scroll Progress -->
-    <div class="scroll-progress" id="scrollProgress"></div>
+  <!-- Звёзды и частицы -->
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+  <div id="particles-container"></div>
 
-    <!-- Анимированный фоновый градиент -->
-    <div class="bg-aurora"></div>
+  <div class="container">
+    <h1 class="title">RULES</h1>
+    <p class="subtitle">Velvet Oath — правила нашего уютного уголка</p>
 
-    <!-- Canvas для частиц -->
-    <canvas id="particle-canvas"></canvas>
-
-    <!-- Декоративные плавающие элементы -->
-    <div class="decor decor-1">🌸</div>
-    <div class="decor decor-2">✨</div>
-    <div class="decor decor-3">🌙</div>
-    <div class="decor decor-4">⭐</div>
-
-    <!-- Main Content -->
-    <div class="content-wrapper">
-
-        <!-- Header (только логотип) -->
-        <header class="site-header" id="siteHeader">
-            <a href="#" class="logo">
-                <span class="sparkle">✦</span> Velvet Oath
-            </a>
-        </header>
-
-        <!-- Hero -->
-        <section class="hero" id="hero">
-            <div class="hero-badge">🌌 аниме флуд · 14+</div>
-            <h1 class="hero-title">Velvet Oath</h1>
-            <p class="hero-subtitle">
-                Мягкое пространство, вдохновлённое аниме и звёздами.<br>
-                Прочтите правила, чтобы сохранить гармонию.
-            </p>
-            <a href="#rules" class="hero-cta">Правила ↓</a>
-        </section>
-
-        <!-- Rules Section -->
-        <section class="rules-section" id="rules">
-            <h2 class="section-title">Правила флуда</h2>
-            <p class="section-subtitle">Пожалуйста, соблюдайте их — так всем будет уютно ✦</p>
-
-            <div class="rules-grid" id="rulesGrid">
-                <!-- Правило 1 -->
-                <div class="rule-card">
-                    <span class="rule-number">01</span>
-                    <div class="card-inner">
-                        <div class="rule-icon">🎂</div>
-                        <h3 class="rule-title">Возрастное ограничение</h3>
-                        <p class="rule-text">Наш флуд предназначен для лиц <strong>не младше 14 лет</strong>. Пожалуйста, уважайте это правило.</p>
-                    </div>
-                </div>
-
-                <!-- Правило 2 -->
-                <div class="rule-card">
-                    <span class="rule-number">02</span>
-                    <div class="card-inner">
-                        <div class="rule-icon">🚫</div>
-                        <h3 class="rule-title">Запрет на оскорбления</h3>
-                        <p class="rule-text">Запрещаются оскорбления, дискриминация, буллинг по любому поводу. Подобные действия караются наказанием.</p>
-                    </div>
-                </div>
-
-                <!-- Правило 3 -->
-                <div class="rule-card">
-                    <span class="rule-number">03</span>
-                    <div class="card-inner">
-                        <div class="rule-icon">🤝</div>
-                        <h3 class="rule-title">Конфликты</h3>
-                        <p class="rule-text">Запрещены конфликты. Просим придерживаться комфорта чата и выяснять отношения в личных сообщениях, не втягивая кого-либо в свою дискуссию. Админ может попросить перейти в ЛС. Если просьба проигнорирована — обеим сторонам будет вынесен варн.</p>
-                    </div>
-                </div>
-
-                <!-- Правило 4 -->
-                <div class="rule-card">
-                    <span class="rule-number">04</span>
-                    <div class="card-inner">
-                        <div class="rule-icon">📵</div>
-                        <h3 class="rule-title">Спам</h3>
-                        <p class="rule-text">Запрещён спам. К нему относится: больше 3 одинаковых сообщений, бессмысленный текст, написанный лесенкой (пример: "привет / как / у тебя / дела?"). Больше 3 стикеров или гифок подряд. Также больше 5 бессмысленных фотографий подряд.</p>
-                    </div>
-                </div>
-
-                <!-- Правило 5 -->
-                <div class="rule-card">
-                    <span class="rule-number">05</span>
-                    <div class="card-inner">
-                        <div class="rule-icon">📢</div>
-                        <h3 class="rule-title">Реклама</h3>
-                        <p class="rule-text">Запрещена реклама различных тгк, групп, флудов, ролок и прочего. Если хотите что-либо прорекламировать, лучше уточните у любого администратора.</p>
-                    </div>
-                </div>
-
-                <!-- Правило 6 -->
-                <div class="rule-card">
-                    <span class="rule-number">06</span>
-                    <div class="card-inner">
-                        <div class="rule-icon">🕷️</div>
-                        <h3 class="rule-title">Шок-контент</h3>
-                        <p class="rule-text">Запрещён шок-контент: различные расчленения, жестокое обращение, описания смерти, гифки, фото и видео 18+ и прочее.</p>
-                    </div>
-                </div>
-
-                <!-- Правило 7 -->
-                <div class="rule-card">
-                    <span class="rule-number">07</span>
-                    <div class="card-inner">
-                        <div class="rule-icon">👋</div>
-                        <h3 class="rule-title">Новые участники</h3>
-                        <p class="rule-text">Запрещено игнорировать и как-либо принижать новых участников. Относитесь ко всем одинаково, без предубеждений. Мы не заставляем всеми силами вливать "нью", но игнорирование строго запрещается. Мы хотим, чтобы наш проект был комфортным местом для всех.</p>
-                    </div>
-                </div>
-
-                <!-- Правило 8 -->
-                <div class="rule-card">
-                    <span class="rule-number">08</span>
-                    <div class="card-inner">
-                        <div class="rule-icon">🤖</div>
-                        <h3 class="rule-title">Боты и созывы</h3>
-                        <p class="rule-text">Запрещается добавлять ботов, а также делать созывы всем, кроме администрации. Если хотите добавить кого-либо, спросите у администрации — мы рассмотрим, стоит ли добавлять бота.</p>
-                    </div>
-                </div>
-
-                <!-- Правило 9 -->
-                <div class="rule-card">
-                    <span class="rule-number">09</span>
-                    <div class="card-inner">
-                        <div class="rule-icon">👥</div>
-                        <h3 class="rule-title">Приглашения</h3>
-                        <p class="rule-text">Запрещается приводить больше 2 друзей. Также если вы приглашаете кого-либо, предупредите администрацию и не общайтесь только между собой, создавая из флуда личные сообщения.</p>
-                    </div>
-                </div>
-
-                <!-- Правило 10 -->
-                <div class="rule-card">
-                    <span class="rule-number">10</span>
-                    <div class="card-inner">
-                        <div class="rule-icon">🛡️</div>
-                        <h3 class="rule-title">Просьбы администрации</h3>
-                        <p class="rule-text">Администратор может попросить вас прекратить делать что-либо, что не прописано в правилах, но доставляет дискомфорт. Если просьба будет проигнорирована, админ вправе выдать предупреждение.</p>
-                    </div>
-                </div>
-
-                <!-- Правило 11 -->
-                <div class="rule-card">
-                    <span class="rule-number">11</span>
-                    <div class="card-inner">
-                        <div class="rule-icon">🚪</div>
-                        <h3 class="rule-title">Выход из флуда</h3>
-                        <p class="rule-text">Также запрещается выходить из флуда, а позже заходить "в шутку". Не доставляйте проблем администрации.</p>
-                    </div>
-                </div>
-
-                <!-- Правило 12 (доп. для красоты) -->
-                <div class="rule-card">
-                    <span class="rule-number">12</span>
-                    <div class="card-inner">
-                        <div class="rule-icon">💫</div>
-                        <h3 class="rule-title">Атмосфера</h3>
-                        <p class="rule-text">Сохраняйте мягкую и дружелюбную атмосферу. Вдохновляйтесь аниме, звёздами и бархатным небом Velvet Oath.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="site-footer">
-            <p>© 2025 <a href="#" class="footer-link">Velvet Oath</a> — аниме флуд. Все права защищены.</p>
-            <p style="margin-top:0.5rem; font-size:0.8rem; opacity:0.7;">Сделано с ✦ и уважением к каждому участнику.</p>
-        </footer>
+    <div class="rule-card">
+      <div class="rule-title">Возрастное ограничение</div>
+      <div class="rule-text">Наш флуд предназначен для лиц не младше 14 лет.</div>
     </div>
 
-    <script>
-        (function() {
-            // ---------- Scroll Progress ----------
-            const scrollProgress = document.getElementById('scrollProgress');
-            window.addEventListener('scroll', () => {
-                const scrollTop = window.scrollY;
-                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const progress = (scrollTop / docHeight) * 100;
-                scrollProgress.style.width = progress + '%';
-            });
+    <div class="rule-card">
+      <div class="rule-title">Уважение и запрет буллинга</div>
+      <div class="rule-text">Запрещаются оскорбления. Дискриминация, буллинг по любому поводу караются наказанием.</div>
+    </div>
 
-            // ---------- Header on scroll ----------
-            const header = document.getElementById('siteHeader');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
-                }
-            });
+    <div class="rule-card">
+      <div class="rule-title">Запрет конфликтов</div>
+      <div class="rule-text">Запрещены конфликты. Просим придерживаться комфорта чата и выяснять отношения в личных сообщениях, не втягивая кого-либо в свою дискуссию. Админ может попросить вас перейти в ЛС; если просьба будет проигнорирована — обеим сторонам конфликта будет вынесен варн.</div>
+    </div>
 
-            // ---------- Intersection Observer для карточек ----------
-            const cards = document.querySelectorAll('.rule-card');
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px 0px -50px 0px',
-                threshold: 0.1
-            };
+    <div class="rule-card">
+      <div class="rule-title">Спам запрещён</div>
+      <div class="rule-text">
+        Запрещён спам. К нему относится:
+        <ul>
+          <li>больше 3 одинаковых сообщений;</li>
+          <li>бессмысленный текст, написанный лесенкой (например: привет, как, у тебя, дела?);</li>
+          <li>больше 3 стикеров, гифок, отправленных подряд;</li>
+          <li>больше 5 бессмысленных фотографий подряд (не вместе).</li>
+        </ul>
+      </div>
+    </div>
 
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, observerOptions);
+    <div class="rule-card">
+      <div class="rule-title">Реклама запрещена</div>
+      <div class="rule-text">Запрещена реклама различных ТГК, групп, флудов, ролок и прочего. Если хотите что-либо прорекламировать, лучше уточните у любого администратора.</div>
+    </div>
 
-            cards.forEach((card, index) => {
-                // Небольшая каскадная задержка
-                card.style.transitionDelay = (index % 3) * 0.05 + 's';
-                observer.observe(card);
-            });
+    <div class="rule-card">
+      <div class="rule-title">Шок-контент запрещён</div>
+      <div class="rule-text">Запрещён шок-контент: различные расчленения, жестокое отношение, описания смерти, гифки, фото и видео 18+ и прочее.</div>
+    </div>
 
-            // ---------- Canvas Particle Animation (звёзды, лепестки, пылинки) ----------
-            const canvas = document.getElementById('particle-canvas');
-            const ctx = canvas.getContext('2d');
-            let width, height;
-            let particles = [];
+    <div class="rule-card">
+      <div class="rule-title">Отношение к новичкам</div>
+      <div class="rule-text">Запрещено игнорировать и как-либо принижать новых участников. Относитесь ко всем одинаково, без предубеждений. Мы не заставляем вас всеми силами вливать новеньких, но игнорирование строго запрещается. Мы хотим, чтобы наш проект был комфортным местом для всех.</div>
+    </div>
 
-            // Цвета частиц (чёрный, серый, лёгкие тона)
-            const colors = [
-                'rgba(0,0,0,0.12)',
-                'rgba(30,30,30,0.2)',
-                'rgba(60,60,60,0.15)',
-                'rgba(120,120,120,0.12)',
-                'rgba(0,0,0,0.25)'
-            ];
+    <div class="rule-card">
+      <div class="rule-title">Боты и созывы</div>
+      <div class="rule-text">Запрещается добавлять ботов, а также делать созывы всем, кроме администрации. Если хотите добавить кого-либо, спросите у администрации — мы рассмотрим, стоит ли добавлять бота.</div>
+    </div>
 
-            function resizeCanvas() {
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = width;
-                canvas.height = height;
-            }
+    <div class="rule-card">
+      <div class="rule-title">Приглашение друзей</div>
+      <div class="rule-text">Запрещается приводить больше 2 друзей. Также, если вы приглашаете кого-либо, предупредите администрацию и не общайтесь только между собой, создавая из флуда личные сообщения.</div>
+    </div>
 
-            function createParticles(count = 180) {
-                particles = [];
-                for (let i = 0; i < count; i++) {
-                    const typeRand = Math.random();
-                    particles.push({
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        size: Math.random() * 3 + 1,
-                        speedX: (Math.random() - 0.5) * 0.3,
-                        speedY: (Math.random() - 0.5) * 0.2 + 0.05, // небольшое падение вниз
-                        opacity: Math.random() * 0.5 + 0.15,
-                        color: colors[Math.floor(Math.random() * colors.length)],
-                        pulse: Math.random() * Math.PI * 2,
-                        pulseSpeed: 0.015 + Math.random() * 0.05,
-                        shape: typeRand > 0.8 ? 'petal' : 'circle',
-                        rotation: Math.random() * 360,
-                        rotationSpeed: (Math.random() - 0.5) * 0.02,
-                        petalLength: Math.random() * 4 + 3,
-                        petalWidth: Math.random() * 2 + 1
-                    });
-                }
-            }
+    <div class="rule-card">
+      <div class="rule-title">Дополнительные указания</div>
+      <div class="rule-text">Администратор может попросить вас прекратить делать что-либо, что не прописано в правилах, но доставляет дискомфорт. Если просьба будет проигнорирована, админ вправе выдать вам предупреждение.</div>
+    </div>
 
-            function animateParticles() {
-                ctx.clearRect(0, 0, width, height);
+    <div class="rule-card">
+      <div class="rule-title">Запрет на «выход-вход»</div>
+      <div class="rule-text">Также запрещается выходить из флуда, а позже заходить «в шутку». Не доставляйте проблем администрации.</div>
+    </div>
 
-                particles.forEach(p => {
-                    // движение
-                    p.x += p.speedX;
-                    p.y += p.speedY;
-                    p.rotation += p.rotationSpeed;
-                    p.pulse += p.pulseSpeed;
+  </div>
 
-                    // зацикливание с запасом
-                    if (p.x < -20) p.x = width + 20;
-                    if (p.x > width + 20) p.x = -20;
-                    if (p.y < -20) p.y = height + 20;
-                    if (p.y > height + 20) p.y = -20;
+  <script>
+    // Создание плавающих частиц
+    const container = document.getElementById('particles-container');
+    const particleCount = 30;
 
-                    const currentOpacity = p.opacity * (0.6 + 0.4 * Math.sin(p.pulse));
-                    const currentSize = p.size * (0.7 + 0.3 * Math.sin(p.pulse + 0.5));
-
-                    ctx.save();
-                    ctx.globalAlpha = currentOpacity;
-                    ctx.fillStyle = p.color;
-                    ctx.shadowColor = 'rgba(0,0,0,0.08)';
-                    ctx.shadowBlur = 10;
-
-                    if (p.shape === 'circle') {
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, currentSize, 0, Math.PI * 2);
-                        ctx.fill();
-                    } else {
-                        // лепесток (эллипс с вращением)
-                        ctx.translate(p.x, p.y);
-                        ctx.rotate(p.rotation);
-                        ctx.beginPath();
-                        ctx.ellipse(0, 0, p.petalLength * currentSize / 2, p.petalWidth * currentSize / 2, 0, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-
-                    ctx.restore();
-                });
-
-                requestAnimationFrame(animateParticles);
-            }
-
-            resizeCanvas();
-            createParticles(200);
-            animateParticles();
-
-            window.addEventListener('resize', () => {
-                resizeCanvas();
-                createParticles(200);
-            });
-
-            // ---------- Параллакс для декора ----------
-            document.addEventListener('mousemove', (e) => {
-                const decorElements = document.querySelectorAll('.decor');
-                const mouseX = e.clientX / window.innerWidth - 0.5;
-                const mouseY = e.clientY / window.innerHeight - 0.5;
-                decorElements.forEach((el, i) => {
-                    const speed = (i + 1) * 6;
-                    el.style.transform = `translate(${mouseX * speed}px, ${mouseY * speed}px) rotate(${mouseX * 5}deg)`;
-                });
-            });
-
-            // Инициализация: добавим небольшую задержку для появления hero после загрузки
-            window.addEventListener('load', () => {
-                document.body.classList.add('loaded');
-            });
-        })();
-    </script>
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      const size = Math.random() * 4 + 2;
+      particle.style.width = size + 'px';
+      particle.style.height = size + 'px';
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.bottom = '-10px';
+      particle.style.animationDuration = Math.random() * 15 + 10 + 's';
+      particle.style.animationDelay = Math.random() * 5 + 's';
+      container.appendChild(particle);
+    }
+  </script>
 </body>
-    </html>
+                                                                                                                                                                                                                                                                                                    </html>
