@@ -10,20 +10,23 @@
   <style>
     :root {
       --bg-dark: #0b0b1a;
-      --nebula-1: rgba(255, 105, 180, 0.25);
-      --nebula-2: rgba(0, 191, 255, 0.2);
-      --nebula-3: rgba(186, 85, 211, 0.2);
+      --nebula-1: rgba(255, 105, 180, 0.3);
+      --nebula-2: rgba(0, 191, 255, 0.25);
+      --nebula-3: rgba(186, 85, 211, 0.25);
+      --nebula-4: rgba(255, 215, 0, 0.15);
       --text-primary: #f0e6ff;
       --text-soft: #cfc3e8;
       --accent-pink: #ff6eb4;
       --accent-blue: #66ccff;
       --accent-purple: #b56eff;
+      --accent-gold: #ffd700;
       --star-color: #ffffff;
-      --card-bg: rgba(20, 20, 40, 0.85);
-      --card-border: rgba(255, 255, 255, 0.15);
-      --glow-pink: 0 0 15px rgba(255, 105, 180, 0.6);
-      --glow-blue: 0 0 15px rgba(0, 191, 255, 0.6);
-      --glow-purple: 0 0 15px rgba(186, 85, 211, 0.6);
+      --card-bg: rgba(20, 20, 40, 0.7);
+      --card-border: rgba(255, 255, 255, 0.18);
+      --glow-pink: 0 0 15px rgba(255, 105, 180, 0.7);
+      --glow-blue: 0 0 15px rgba(0, 191, 255, 0.7);
+      --glow-purple: 0 0 15px rgba(186, 85, 211, 0.7);
+      --glow-gold: 0 0 15px rgba(255, 215, 0, 0.7);
     }
 
     * {
@@ -35,23 +38,66 @@
     body {
       min-height: 100vh;
       background-color: var(--bg-dark);
-      background-image:
-        radial-gradient(ellipse at 20% 30%, var(--nebula-1) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 70%, var(--nebula-2) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 90%, var(--nebula-3) 0%, transparent 60%),
-        linear-gradient(180deg, #0b0b1a 0%, #1a1a3e 50%, #0b0b1a 100%);
       font-family: 'Quicksand', sans-serif;
       color: var(--text-primary);
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 2rem 1.5rem;
+      padding: 2rem 1rem;
       position: relative;
       overflow-x: hidden;
       line-height: 1.7;
+      perspective: 1000px;
     }
 
-    /* Звёздное небо */
+    /* ===== ФОН: ТУМАННОСТИ ===== */
+    .nebula {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+      animation: nebulaPulse 8s ease-in-out infinite alternate;
+    }
+    .nebula.n1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--nebula-1), transparent 70%);
+      top: -10%;
+      left: -5%;
+    }
+    .nebula.n2 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--nebula-2), transparent 70%);
+      bottom: -15%;
+      right: -10%;
+      animation-delay: 2s;
+    }
+    .nebula.n3 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--nebula-3), transparent 70%);
+      top: 40%;
+      left: 50%;
+      transform: translateX(-50%);
+      animation-delay: 4s;
+    }
+    .nebula.n4 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, var(--nebula-4), transparent 70%);
+      top: 20%;
+      right: 15%;
+      animation-delay: 1s;
+    }
+    @keyframes nebulaPulse {
+      0% { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(1.2); opacity: 0.8; }
+    }
+
+    /* ===== ЗВЁЗДЫ (3 слоя) ===== */
     .stars, .stars2, .stars3 {
       position: fixed;
       top: 0;
@@ -60,57 +106,127 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
-    }
-    .stars {
       background: transparent;
-      box-shadow:
-        50px 20px #fff, 150px 70px #fff, 280px 40px #fff, 410px 120px #fff,
-        560px 30px #fff, 700px 90px #fff, 850px 10px #fff, 930px 110px #fff,
-        80px 220px #fff, 220px 250px #fff, 370px 200px #fff, 530px 260px #fff,
-        690px 190px #fff, 800px 230px #fff, 920px 180px #fff,
-        120px 380px #fff, 300px 330px #fff, 480px 370px #fff, 650px 350px #fff,
-        790px 390px #fff, 890px 340px #fff,
-        40px 500px #fff, 200px 480px #fff, 360px 520px #fff, 580px 490px #fff,
-        720px 530px #fff, 880px 470px #fff,
-        90px 650px #fff, 270px 620px #fff, 440px 670px #fff, 600px 640px #fff,
-        780px 680px #fff, 900px 610px #fff;
       animation: twinkle 4s ease-in-out infinite alternate;
     }
-    .stars2 {
-      background: transparent;
-      box-shadow:
-        80px 60px #fff, 240px 140px #fff, 430px 80px #fff, 610px 160px #fff,
-        760px 50px #fff, 900px 120px #fff, 100px 300px #fff, 340px 280px #fff,
-        520px 320px #fff, 740px 270px #fff, 880px 310px #fff, 150px 440px #fff,
-        380px 400px #fff, 640px 430px #fff, 820px 410px #fff, 970px 450px #fff,
-        60px 600px #fff, 300px 570px #fff, 500px 610px #fff, 730px 590px #fff,
-        900px 630px #fff;
-      animation: twinkle 5s ease-in-out infinite alternate 0.5s;
+    .stars2 { animation-duration: 5s; animation-delay: 1s; }
+    .stars3 { animation-duration: 6s; animation-delay: 2s; }
+
+    .stars::before, .stars2::before, .stars3::before {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: /* множество звёзд */
+        100px 50px #fff, 200px 120px #fff, 350px 30px #fff, 500px 80px #fff,
+        700px 20px #fff, 850px 100px #fff, 1000px 40px #fff, 1200px 110px #fff,
+        150px 200px #fff, 300px 260px #fff, 450px 220px #fff, 650px 280px #fff,
+        800px 190px #fff, 950px 250px #fff, 1150px 180px #fff,
+        80px 400px #fff, 250px 360px #fff, 420px 410px #fff, 600px 380px #fff,
+        780px 420px #fff, 980px 350px #fff, 1120px 390px #fff,
+        50px 600px #fff, 220px 560px #fff, 390px 620px #fff, 570px 580px #fff,
+        760px 630px #fff, 940px 550px #fff, 1080px 590px #fff,
+        120px 800px #fff, 290px 760px #fff, 460px 810px #fff, 640px 770px #fff,
+        830px 820px #fff, 1010px 780px #fff;
     }
-    .stars3 {
-      background: transparent;
-      box-shadow:
-        130px 10px #fff, 310px 50px #fff, 480px 30px #fff, 670px 90px #fff,
-        860px 20px #fff, 980px 70px #fff, 20px 150px #fff, 180px 190px #fff,
-        420px 150px #fff, 570px 210px #fff, 750px 170px #fff, 910px 200px #fff,
-        70px 350px #fff, 260px 320px #fff, 450px 380px #fff, 630px 340px #fff,
-        800px 390px #fff, 950px 330px #fff, 110px 520px #fff, 290px 490px #fff,
-        510px 550px #fff, 690px 510px #fff, 870px 560px #fff, 30px 690px #fff,
-        220px 660px #fff, 400px 710px #fff, 580px 680px #fff, 790px 730px #fff,
-        940px 670px #fff;
-      animation: twinkle 6s ease-in-out infinite alternate 1s;
+    .stars::after, .stars2::after, .stars3::after {
+      content: '';
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: /* ещё звёзды с разной яркостью */
+        50px 90px #fff, 180px 150px #fff, 300px 70px #fff, 430px 130px #fff,
+        580px 40px #fff, 720px 110px #fff, 870px 60px #fff, 990px 140px #fff,
+        1100px 20px #fff, 20px 250px #fff, 160px 300px #fff, 330px 240px #fff,
+        500px 320px #fff, 690px 270px #fff, 840px 310px #fff, 1000px 260px #fff,
+        90px 450px #fff, 270px 410px #fff, 450px 470px #fff, 630px 430px #fff,
+        810px 480px #fff, 960px 420px #fff, 1100px 450px #fff,
+        40px 650px #fff, 230px 610px #fff, 410px 670px #fff, 590px 630px #fff,
+        790px 680px #fff, 980px 640px #fff, 1130px 670px #fff;
     }
     @keyframes twinkle {
-      0% { opacity: 0.7; }
+      0% { opacity: 0.6; }
       100% { opacity: 1; }
     }
 
-    /* Плавающие частицы */
+    /* ===== ПАДАЮЩИЕ ЗВЁЗДЫ (метеоры) ===== */
+    .meteor {
+      position: fixed;
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px 2px rgba(255,255,255,0.8);
+      pointer-events: none;
+      z-index: 1;
+      animation: meteorFall 3s linear infinite;
+      opacity: 0;
+    }
+    .meteor::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent);
+      transform: rotate(45deg);
+      transform-origin: left top;
+    }
+    @keyframes meteorFall {
+      0% {
+        transform: translate(0, 0) rotate(45deg);
+        opacity: 1;
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-300px, 300px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    /* ===== ПЛАНЕТА ===== */
+    .planet {
+      position: fixed;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff9a9e, #fad0c4 40%, #a18cd1 70%, #6a5acd 100%);
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.8), inset 0 0 30px rgba(0,0,0,0.5);
+      z-index: 0;
+      bottom: 5%;
+      right: 8%;
+      animation: planetFloat 10s ease-in-out infinite alternate;
+    }
+    .planet::after {
+      content: '';
+      position: absolute;
+      width: 180px;
+      height: 40px;
+      border: 3px solid rgba(255,255,255,0.5);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-15deg);
+      box-shadow: 0 0 15px rgba(255,255,255,0.3);
+    }
+    @keyframes planetFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-20px); }
+    }
+
+    /* ===== ПАРЯЩИЕ ЧАСТИЦЫ ===== */
     .particle {
       position: fixed;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.8);
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 8px rgba(255,255,255,0.6);
       pointer-events: none;
       z-index: 1;
       animation: float linear infinite;
@@ -120,31 +236,32 @@
         transform: translateY(100vh) scale(0.5);
         opacity: 0;
       }
-      10% {
-        opacity: 0.9;
-      }
-      90% {
-        opacity: 0.8;
-      }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.8; }
       100% {
         transform: translateY(-10vh) scale(1.2);
         opacity: 0;
       }
     }
 
-    /* Контент */
+    /* ===== КОНТЕЙНЕР С ПРАВИЛАМИ ===== */
     .container {
       position: relative;
-      z-index: 2;
+      z-index: 10;
       max-width: 900px;
       width: 100%;
       background: var(--card-bg);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
-      border-radius: 24px;
+      border-radius: 30px;
       padding: 2.5rem 2rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-      margin-top: 1rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(255,255,255,0.05);
+      margin-top: 2rem;
+      animation: containerIn 1s ease-out;
+    }
+    @keyframes containerIn {
+      0% { opacity: 0; transform: translateY(50px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     /* Заголовок */
@@ -153,19 +270,20 @@
       font-weight: 900;
       font-size: 3.5rem;
       text-align: center;
-      letter-spacing: 0.15em;
-      background: linear-gradient(135deg, #ff6eb4, #66ccff, #b56eff);
+      letter-spacing: 0.2em;
+      background: linear-gradient(135deg, #ff6eb4, #66ccff, #b56eff, #ffd700);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       color: transparent;
       margin-bottom: 0.5rem;
-      text-shadow: none;
       animation: titleGlow 3s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.8));
     }
     @keyframes titleGlow {
-      0% { filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.7)); }
-      100% { filter: drop-shadow(0 0 25px rgba(0, 191, 255, 0.9)); }
+      0% { filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.6)); }
+      50% { filter: drop-shadow(0 0 25px rgba(0, 191, 255, 0.9)); }
+      100% { filter: drop-shadow(0 0 10px rgba(186, 85, 211, 0.8)); }
     }
 
     .subtitle {
@@ -173,33 +291,60 @@
       color: var(--text-soft);
       font-size: 1.1rem;
       margin-bottom: 2rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.15em;
+      animation: fadeIn 2s ease-out;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
     }
 
-    /* Правила */
+    /* Карточки правил */
     .rule-card {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
-      transition: transform 0.3s, box-shadow 0.3s;
       position: relative;
       overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: cardReveal 0.6s forwards;
     }
+    .rule-card:nth-child(1) { animation-delay: 0.2s; }
+    .rule-card:nth-child(2) { animation-delay: 0.4s; }
+    .rule-card:nth-child(3) { animation-delay: 0.6s; }
+    .rule-card:nth-child(4) { animation-delay: 0.8s; }
+    .rule-card:nth-child(5) { animation-delay: 1.0s; }
+    .rule-card:nth-child(6) { animation-delay: 1.2s; }
+    .rule-card:nth-child(7) { animation-delay: 1.4s; }
+    .rule-card:nth-child(8) { animation-delay: 1.6s; }
+    .rule-card:nth-child(9) { animation-delay: 1.8s; }
+    .rule-card:nth-child(10) { animation-delay: 2.0s; }
+    .rule-card:nth-child(11) { animation-delay: 2.2s; }
+
+    @keyframes cardReveal {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
     .rule-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+      border-color: rgba(255, 105, 180, 0.4);
     }
     .rule-card::before {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
-      width: 4px;
+      width: 5px;
       height: 100%;
       background: linear-gradient(180deg, #ff6eb4, #66ccff, #b56eff);
-      border-radius: 2px;
+      border-radius: 3px;
+      box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
     }
 
     .rule-title {
@@ -226,16 +371,16 @@
     .rule-text {
       color: var(--text-soft);
       font-size: 1rem;
-      margin-left: 0.8rem;
+      margin-left: 1.2rem;
     }
     .rule-text ul {
       list-style: none;
       margin: 0.5rem 0;
-      padding-left: 1.2rem;
+      padding-left: 1.5rem;
     }
     .rule-text li {
       position: relative;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.4rem;
     }
     .rule-text li::before {
       content: '•';
@@ -250,21 +395,37 @@
       }
       .title {
         font-size: 2.2rem;
+        letter-spacing: 0.1em;
       }
       .rule-title {
         font-size: 1.2rem;
+      }
+      .planet {
+        width: 80px;
+        height: 80px;
+      }
+      .planet::after {
+        width: 120px;
+        height: 30px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Звёзды и частицы -->
+  <!-- Декоративные элементы фона -->
+  <div class="nebula n1"></div>
+  <div class="nebula n2"></div>
+  <div class="nebula n3"></div>
+  <div class="nebula n4"></div>
   <div class="stars"></div>
   <div class="stars2"></div>
   <div class="stars3"></div>
+  <div class="planet"></div>
   <div id="particles-container"></div>
+  <div id="meteors-container"></div>
 
+  <!-- Контент -->
   <div class="container">
     <h1 class="title">RULES</h1>
     <p class="subtitle">Velvet Oath — правила нашего уютного уголка</p>
@@ -335,11 +496,9 @@
   </div>
 
   <script>
-    // Создание плавающих частиц
-    const container = document.getElementById('particles-container');
-    const particleCount = 30;
-
-    for (let i = 0; i < particleCount; i++) {
+    // Плавающие частицы
+    const particlesContainer = document.getElementById('particles-container');
+    for (let i = 0; i < 40; i++) {
       const particle = document.createElement('div');
       particle.classList.add('particle');
       const size = Math.random() * 4 + 2;
@@ -347,10 +506,37 @@
       particle.style.height = size + 'px';
       particle.style.left = Math.random() * 100 + 'vw';
       particle.style.bottom = '-10px';
-      particle.style.animationDuration = Math.random() * 15 + 10 + 's';
+      particle.style.animationDuration = Math.random() * 20 + 10 + 's';
       particle.style.animationDelay = Math.random() * 5 + 's';
-      container.appendChild(particle);
+      particlesContainer.appendChild(particle);
     }
+
+    // Падающие звёзды
+    const meteorsContainer = document.getElementById('meteors-container');
+    function createMeteor() {
+      const meteor = document.createElement('div');
+      meteor.classList.add('meteor');
+      meteor.style.left = Math.random() * 100 + 'vw';
+      meteor.style.top = Math.random() * 50 + 'vh';
+      meteor.style.animationDuration = Math.random() * 2 + 2 + 's';
+      meteor.style.animationDelay = Math.random() * 3 + 's';
+      meteorsContainer.appendChild(meteor);
+      setTimeout(() => {
+        meteor.remove();
+      }, 5000);
+    }
+    setInterval(createMeteor, 3000);
+
+    // Лёгкий параллакс мыши для фоновых слоёв
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX / window.innerWidth - 0.5;
+      const y = e.clientY / window.innerHeight - 0.5;
+      document.querySelector('.stars').style.transform = `translate(${x * 10}px, ${y * 10}px)`;
+      document.querySelector('.stars2').style.transform = `translate(${x * 20}px, ${y * 20}px)`;
+      document.querySelector('.stars3').style.transform = `translate(${x * 30}px, ${y * 30}px)`;
+      document.querySelector('.nebula.n1').style.transform = `translate(${x * 40}px, ${y * 40}px)`;
+      document.querySelector('.nebula.n2').style.transform = `translate(${x * 50}px, ${y * 50}px)`;
+    });
   </script>
 </body>
-                                                                                                                                                                                                                                                                                                    </html>
+  </html>
