@@ -22,7 +22,7 @@
       --accent-blue: #66ccff;
       --accent-purple: #b56eff;
       --accent-gold: #ffd700;
-      --card-bg: rgba(10, 10, 30, 0.5); /* полупрозрачный */
+      --card-bg: rgba(10, 10, 30, 0.45);
       --card-border: rgba(255, 255, 255, 0.25);
       --moon-glow: rgba(255, 255, 240, 0.9);
       --planet-glow: rgba(255, 105, 180, 0.7);
@@ -185,7 +185,7 @@
       background: radial-gradient(circle at 30% 30%, #ff9a9e, #fad0c4 40%, #a18cd1 70%, #6a5acd 100%);
       box-shadow: 0 0 40px 12px var(--planet-glow);
       z-index: 2;
-      animation: float 12s ease-in-out infinite;
+      animation: float 12s ease-in-out infinite, planetGlow 5s ease-in-out infinite alternate;
     }
     .planet-ring::before {
       content: '';
@@ -196,6 +196,7 @@
       top: 50%; left: 50%;
       transform: translate(-50%, -50%) rotate(-15deg);
       box-shadow: 0 0 20px rgba(255,255,255,0.4);
+      animation: ringPulse 6s ease-in-out infinite alternate;
     }
     .planet-ring::after {
       content: '';
@@ -207,19 +208,25 @@
       transform: translate(-50%, -50%);
       filter: blur(6px);
     }
+    @keyframes planetGlow {
+      0% { box-shadow: 0 0 40px 12px var(--planet-glow); }
+      100% { box-shadow: 0 0 70px 25px var(--planet-glow); }
+    }
+    @keyframes ringPulse {
+      0% { transform: translate(-50%, -50%) rotate(-15deg) scale(1); }
+      100% { transform: translate(-50%, -50%) rotate(-15deg) scale(1.05); }
+    }
 
-    /* Метеоры и кометы */
-    .meteor, .comet {
+    /* Метеоры и кометы (исправлено) */
+    .meteor {
       position: fixed;
       z-index: 3;
-      pointer-events: none;
-      opacity: 0;
-    }
-    .meteor {
       width: 2px; height: 2px;
       background: #fff;
       border-radius: 50%;
       box-shadow: 0 0 10px 2px rgba(255,255,255,0.9);
+      pointer-events: none;
+      opacity: 0;
       animation: meteor 4s linear infinite;
     }
     .meteor::before {
@@ -228,20 +235,34 @@
       top: 0; left: 0;
       width: 100px; height: 1px;
       background: linear-gradient(90deg, rgba(255,255,255,0.9), transparent);
-      transform: rotate(45deg);
+      transform: rotate(-45deg);
       transform-origin: left top;
     }
+    @keyframes meteor {
+      0% { transform: translate(0,0); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translate(-350px, 350px); opacity: 0; }
+    }
+
     .comet {
+      position: fixed;
+      z-index: 3;
       width: 5px; height: 5px;
       background: radial-gradient(circle, #fff, #66ccff, transparent);
       border-radius: 50%;
       box-shadow: 0 0 25px 8px rgba(102,204,255,0.6);
+      pointer-events: none;
+      opacity: 0;
       animation: comet 8s linear infinite;
     }
-    @keyframes meteor {
-      0% { transform: translate(0,0) rotate(45deg); opacity: 1; }
-      70% { opacity: 1; }
-      100% { transform: translate(-350px, 350px) rotate(45deg); opacity: 0; }
+    .comet::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 120px; height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.7), transparent);
+      transform: rotate(-45deg);
+      transform-origin: left top;
     }
     @keyframes comet {
       0% { transform: translate(0,0); opacity: 1; }
@@ -271,7 +292,7 @@
       z-index: 10;
       max-width: 850px;
       width: 100%;
-      background: var(--card-bg); /* полупрозрачный, без blur */
+      background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 30px;
       padding: 2.5rem 2rem;
@@ -510,7 +531,7 @@
   </div>
 
   <script>
-    // ===== Генерация звёзд (уменьшено количество) =====
+    // ===== Генерация звёзд =====
     function createStars(containerId, count, bigChance) {
       const container = document.getElementById(containerId);
       for (let i = 0; i < count; i++) {
@@ -567,20 +588,19 @@
       setTimeout(() => dust.remove(), 35000);
     }
 
-    // Уменьшаем частоту для снижения нагрузки
     setInterval(spawnMeteor, 4000);
     setInterval(spawnComet, 7000);
     setInterval(spawnDust, 2000);
     spawnMeteor(); spawnComet(); spawnDust();
 
-    // Отключаем параллакс мыши, чтобы не лагало
-    // (можно включить по необходимости)
-    /* 
+    // ===== Лёгкий параллакс мыши (без сильной нагрузки) =====
     let mouseX = 0, mouseY = 0;
     document.addEventListener('mousemove', (e) => {
-      ...
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 10;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 10;
+      document.getElementById('stars1').style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+      document.getElementById('stars2').style.transform = `translate(${mouseX * 1.5}px, ${mouseY * 1.5}px)`;
     });
-    */
   </script>
 </body>
   </html>
